@@ -1,25 +1,41 @@
-/** Hält den Bildschirm an, solange die Seite sichtbar ist. Liefert, ob das gerade klappt. */
+/** Hält den Bildschirm an, solange die Seite sichtbar ist. */
 export class ScreenAwake {
-  active = false;
   private wanted = false;
+  private pending = false;
+  private lock: WakeLockSentinel | null = null;
 
   constructor() {
-    // Beim Wechsel in eine andere App gibt der Browser die Sperre frei. Danach muss sie neu angefordert werden.
-    document.addEventListener("visibilitychange", () => {
-      if (this.wanted && document.visibilityState === "visible") void this.enable();
-    });
+    // Beim Wechsel in eine andere App gibt der Browser die Sperre frei, danach muss sie neu angefordert werden.
+    // Safari erlaubt das nur kurz nach einem Fingertipp. Deshalb ist auch jeder Tipp ein neuer Versuch.
+    document.addEventListener("visibilitychange", () => void this.request());
+    document.addEventListener("click", () => void this.request());
   }
 
-  async enable(): Promise<void> {
+  /** Ob der Bildschirm gerade sicher anbleibt. */
+  get active(): boolean {
+    return this.lock !== null && !this.lock.released;
+  }
+
+  enable(): void {
     this.wanted = true;
-    if (this.active || !("wakeLock" in navigator)) return;
+    void this.request();
+  }
+
+  disable(): void {
+    this.wanted = false;
+    void this.lock?.release();
+  }
+
+  private async request(): Promise<void> {
+    if (!this.wanted || this.active || this.pending || document.visibilityState !== "visible") return;
+    this.pending = true;
     try {
-      const lock = await navigator.wakeLock.request("screen");
-      this.active = true;
-      lock.addEventListener("release", () => (this.active = false));
+      this.lock = await navigator.wakeLock.request("screen");
+      if (!this.wanted) await this.lock.release();
     } catch {
-      this.active = false; // Zum Beispiel im Stromsparmodus.
+      // Der Browser kennt das nicht oder lehnt ab, zum Beispiel im Stromsparmodus.
     }
+    this.pending = false;
   }
 }
 

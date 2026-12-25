@@ -32,13 +32,17 @@ function showStart(problem: string | null = null): void {
 }
 
 async function start(): Promise<void> {
+  // Noch vor der Frage nach dem Mikrofon, denn Safari erlaubt das nur kurz nach dem Fingertipp.
+  awake.enable();
   try {
     listener = await Listener.open((running) => (pause.hidden = running || !listener));
   } catch (error) {
+    awake.disable();
     showStart(microphoneProblem(error));
     return;
   }
-  void awake.enable();
+  // Lief das Mikrofon nicht von selbst an, hilft ein weiterer Fingertipp.
+  pause.hidden = listener.microphone.running;
   const calibration = load<Calibration>("calibration");
   if (calibration) showTest(calibration);
   else showCalibration(null);

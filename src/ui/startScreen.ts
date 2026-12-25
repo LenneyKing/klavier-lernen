@@ -17,6 +17,7 @@ export function startScreen(options: { version: string; problem: string | null; 
   const problem = find(screen, ".problem");
   problem.hidden = !options.problem;
   problem.textContent = options.problem;
+  find(screen, ".lead").hidden = options.problem !== null;
   const button = find<HTMLButtonElement>(screen, "button");
   button.addEventListener("click", async () => {
     button.disabled = true;
@@ -30,7 +31,7 @@ export function startScreen(options: { version: string; problem: string | null; 
 export function microphoneProblem(error: unknown): string {
   switch (error instanceof DOMException ? error.name : "") {
     case "NotAllowedError":
-      return "Der Browser darf das Mikrofon nicht benutzen. Tippe auf das Symbol neben der Adresse, erlaube dort das Mikrofon und lade die Seite neu. Lässt sich das auf dem iPad nicht ändern, hat es die Verwaltung des Geräts gesperrt.";
+      return "Der Browser darf das Mikrofon nicht benutzen. Tippe auf das Symbol neben der Adresse, erlaube dort das Mikrofon und lade die Seite neu. Auf dem iPad gibt es den Schalter auch in den Einstellungen bei Safari unter „Mikrofon“.";
     case "NotFoundError":
       return "Dieses Gerät meldet kein Mikrofon.";
     case "NotReadableError":

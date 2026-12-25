@@ -22,13 +22,16 @@ export class Microphone {
   private readonly stream: MediaStream;
   private readonly track: MediaStreamTrack;
   private readonly context: AudioContext;
+  /** Hält die Audio-Kette fest. Manche Browser räumen sie sonst nach einer Weile weg. */
+  private readonly nodes: AudioNode[];
   private readonly callbacks: MicrophoneCallbacks;
   private readonly checkOnReturn = () => void this.resume();
 
-  private constructor(stream: MediaStream, context: AudioContext, callbacks: MicrophoneCallbacks) {
+  private constructor(stream: MediaStream, context: AudioContext, nodes: AudioNode[], callbacks: MicrophoneCallbacks) {
     this.stream = stream;
     this.track = stream.getAudioTracks()[0];
     this.context = context;
+    this.nodes = nodes;
     this.callbacks = callbacks;
     this.label = this.track.label;
     this.sampleRate = context.sampleRate;
@@ -45,22 +48,25 @@ export class Microphone {
     if (!navigator.mediaDevices?.getUserMedia) throw new DOMException("Kein Zugriff auf das Mikrofon möglich", "NotSupportedError");
     const wanted = { echoCancellation: false, noiseSuppression: false, autoGainControl: false, voiceIsolation: false, channelCount: 1 };
     const stream = await navigator.mediaDevices.getUserMedia({ audio: wanted });
+    let context: AudioContext | null = null;
     try {
       const track = stream.getAudioTracks()[0];
       await insistOnFiltersOff(track, wanted);
       // Erst jetzt, denn das iPad legt die Abtastrate manchmal erst fest, wenn das Mikrofon läuft.
-      const context = new AudioContext({ latencyHint: "interactive" });
+      context = new AudioContext({ latencyHint: "interactive" });
       await context.audioWorklet.addModule(workletUrl);
       const capture = new AudioWorkletNode(context, "capture");
       capture.port.onmessage = (message: MessageEvent<Float32Array>) => callbacks.onSamples(message.data);
       // Manche Browser rechnen nur, was am Lautsprecher ankommt. Deshalb geht der Ton stumm geschaltet dorthin.
       const mute = new GainNode(context, { gain: 0 });
-      context.createMediaStreamSource(stream).connect(capture).connect(mute).connect(context.destination);
-      const microphone = new Microphone(stream, context, callbacks);
+      const source = context.createMediaStreamSource(stream);
+      source.connect(capture).connect(mute).connect(context.destination);
+      const microphone = new Microphone(stream, context, [source, capture, mute], callbacks);
       await microphone.resume();
       return microphone;
     } catch (error) {
       for (const track of stream.getTracks()) track.stop();
+      void context?.close();
       throw error;
     }
   }
@@ -84,6 +90,7 @@ export class Microphone {
     document.removeEventListener("visibilitychange", this.checkOnReturn);
     this.context.removeEventListener("statechange", this.report);
     for (const track of this.stream.getTracks()) track.stop();
+    for (const node of this.nodes) node.disconnect();
     void this.context.close();
   }
 
