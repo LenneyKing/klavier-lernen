@@ -31,7 +31,7 @@ Das klappt in diesen Prüfungen zuverlässig:
 Das klappt nicht oder nur manchmal:
 
 - **Mehrere Töne gleichzeitig:** Die App meldet nur einen davon. Eine Prüfung für Akkorde kommt in Phase 5.
-- **Leise tiefe Töne:** Handymikrofone hören den Bass kaum. Unter C3 fehlte in den Prüfungen etwa jeder dritte sehr leise gespielte Ton.
+- **Leise tiefe Töne:** Handymikrofone hören den Bass kaum. Mit Aufnahmen echter Klaviere überhörte die App unter C3 4 von 10 sehr leise gespielten Tönen.
 - **Leise Oktaven:** Klingt ein Ton noch, während du leise dieselbe Taste eine Oktave höher spielst, verwechselt die App die beiden manchmal. Meist zeigt sie das Ergebnis dann als „unsicher“ an.
 - **Reden, Husten, Klopfen:** Das kann als Ton erscheinen, meist als „unsicher“.
 - **Loslassen:** Die App hört nur, wann ein Ton beginnt, nicht zuverlässig, wann du die Taste loslässt.
