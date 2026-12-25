@@ -1,0 +1,24 @@
+{
+  "name": "klavier-lernen",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Klavier lernen im Browser, mit Tonerkennung über das Mikrofon",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@audio-samples/piano-mp3-velocity8": "^1.0.5",
+    "@types/node": "^22.20.8",
+    "mpg123-decoder": "^1.0.3",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1"
+  }
+}

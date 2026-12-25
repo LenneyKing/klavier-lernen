@@ -1,0 +1,543 @@
+:root {
+  --ground: #f4f6f5;
+  --surface: #ffffff;
+  --ink: #16211c;
+  --ink-soft: #52605a;
+  --line: #d0d8d4;
+  --accent: #1e6b52;
+  --accent-light: #a9d3c2;
+  --accent-soft: #dcebe4;
+  --warn: #8a5200;
+  --warn-light: #f0c987;
+  --warn-soft: #fbeed6;
+  --gap: clamp(10px, 2.4vh, 26px);
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  background: var(--ground);
+  color: var(--ink);
+  font: 400 18px/1.4 "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+h1,
+h2 {
+  font-weight: 650;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.small {
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+
+/* Bedienelemente: groß genug, um sie im Sitzen vom Hocker aus zu treffen. */
+
+button {
+  min-height: 48px;
+  padding: 0 18px;
+  border: 1.5px solid transparent;
+  border-radius: 12px;
+  font: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+button.primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+button.plain {
+  border-color: var(--line);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+button.large {
+  min-height: 64px;
+  padding: 0 32px;
+  font-size: 22px;
+}
+
+button:active {
+  filter: brightness(0.93);
+}
+
+button:disabled {
+  opacity: 0.6;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Aufteilung */
+
+.screen {
+  display: grid;
+  gap: var(--gap);
+  min-height: 100dvh;
+  padding: max(var(--gap), env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+}
+
+.actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 8px;
+  margin-left: auto;
+}
+
+/* Start */
+
+.start {
+  grid-template-rows: 1fr auto;
+}
+
+.start-text {
+  display: grid;
+  gap: var(--gap);
+  align-content: center;
+  justify-items: start;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.start h1 {
+  font-size: clamp(36px, 11vh, 72px);
+}
+
+.lead {
+  font-size: clamp(19px, 5vh, 26px);
+}
+
+.problem {
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--warn-soft);
+  color: var(--warn);
+  font-weight: 500;
+}
+
+.version {
+  text-align: center;
+}
+
+/* Kalibrierung */
+
+.calibration {
+  grid-template-rows: minmax(0, 1fr) auto clamp(80px, 30vh, 260px) auto;
+}
+
+.task {
+  display: grid;
+  gap: 0.4em;
+  align-content: center;
+  font-size: clamp(18px, 5vh, 30px);
+}
+
+.task .step {
+  color: var(--ink-soft);
+  font-size: 0.85em;
+}
+
+.task .instruction {
+  font-size: clamp(34px, 11vh, 80px);
+}
+
+.feedback {
+  min-height: 1.4em;
+  color: var(--accent);
+  font-size: clamp(18px, 5vh, 28px);
+  font-weight: 600;
+}
+
+.progress {
+  height: 12px;
+  margin-top: 0.6em;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--line);
+}
+
+.progress i {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--accent);
+}
+
+/* Testseite */
+
+.test {
+  height: 100dvh;
+  grid-template: "note gauges" minmax(0, 1fr) "keys keys" clamp(60px, 21vh, 190px) "bar bar" auto / minmax(0, 5fr) minmax(0, 6fr);
+}
+
+.test .keyboard-slot {
+  grid-area: keys;
+}
+
+.test .bar {
+  grid-area: bar;
+}
+
+.note {
+  grid-area: note;
+  align-self: center;
+}
+
+.note-name {
+  font-size: min(40vh, 19vw);
+  font-weight: 650;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+.note-name .octave {
+  color: var(--ink-soft);
+  font-size: 0.5em;
+  letter-spacing: 0;
+}
+
+.note.unsure .note-name {
+  color: var(--ink-soft);
+}
+
+.note-hint {
+  color: var(--ink-soft);
+  font-size: clamp(18px, 5.2vh, 30px);
+}
+
+.gauges {
+  display: grid;
+  grid-area: gauges;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap);
+  align-content: center;
+}
+
+.gauges h2 {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.3em;
+  font-size: clamp(17px, 5vh, 28px);
+}
+
+.gauges output {
+  font-variant-numeric: tabular-nums;
+}
+
+.cents-scale,
+.level-track {
+  position: relative;
+  height: clamp(18px, 6vh, 40px);
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--line);
+}
+
+.cents-scale i,
+.level-track i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+
+.cents-scale::before,
+.cents-scale::after {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  color: var(--ink-soft);
+  font-size: clamp(12px, 3.4vh, 18px);
+}
+
+.cents-scale::before {
+  left: 0.7em;
+  content: "zu tief";
+}
+
+.cents-scale::after {
+  right: 0.7em;
+  content: "zu hoch";
+}
+
+.cents-good {
+  left: 40%;
+  width: 20%;
+  background: var(--accent-light);
+}
+
+.cents-needle {
+  width: 8px;
+  margin-left: -4px;
+  border-radius: 4px;
+  background: var(--ink);
+}
+
+.level-bar {
+  left: 0;
+  background: var(--accent-light);
+}
+
+.level-room {
+  width: 2px;
+  background: var(--ink-soft);
+}
+
+.level-room::after {
+  position: absolute;
+  top: 50%;
+  left: 0.5em;
+  translate: 0 -50%;
+  color: var(--ink-soft);
+  font-size: clamp(12px, 3.4vh, 18px);
+  font-style: normal;
+  content: "Raum";
+}
+
+/* Passt die Reihe nicht ganz hin, bleiben die neuesten Töne sichtbar. */
+.recent {
+  display: flex;
+  justify-content: flex-end;
+  min-height: 1.4em;
+  overflow: hidden;
+  font-size: clamp(19px, 6vh, 36px);
+  white-space: nowrap;
+}
+
+.recent span {
+  margin-right: auto;
+}
+
+.status {
+  color: var(--warn);
+  font-size: clamp(14px, 3.6vh, 18px);
+  line-height: 1.25;
+}
+
+.guide-instruction {
+  font-size: clamp(20px, 5.4vh, 34px);
+  font-weight: 600;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.guide-result {
+  flex-shrink: 0;
+  max-width: 9em;
+  margin-left: auto;
+  color: var(--accent);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.guide-result + .actions {
+  margin-left: 0;
+}
+
+.report {
+  width: min(720px, 92vw);
+  margin: auto;
+  padding: 20px;
+  border: 0;
+  border-radius: 16px;
+}
+
+.report::backdrop {
+  background: rgb(22 33 28 / 0.5);
+}
+
+.report textarea {
+  width: 100%;
+  margin: 12px 0;
+  font: 14px/1.4 ui-monospace, monospace;
+}
+
+/* Tastatur */
+
+.keyboard {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 0 0 8px 8px;
+}
+
+.key {
+  position: absolute;
+  top: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  border: 1px solid #aab5af;
+  border-top: 0;
+  border-radius: 0 0 6px 6px;
+  font-size: clamp(11px, 3.2vh, 17px);
+  line-height: 1.6;
+}
+
+.white {
+  height: 100%;
+  background: var(--surface);
+  color: var(--ink-soft);
+}
+
+.black {
+  z-index: 1;
+  height: 62%;
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+
+.key.labelled::after,
+.key.target::after {
+  content: attr(data-name);
+}
+
+.key.target {
+  background: var(--accent-light);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.key.unsure {
+  background: var(--warn-light);
+}
+
+.key.played {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* Einblendungen */
+
+.pause {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  gap: 20px;
+  align-content: center;
+  justify-items: center;
+  background: rgb(244 246 245 / 0.94);
+  font-size: clamp(24px, 7vh, 40px);
+  font-weight: 600;
+}
+
+.notice {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  z-index: 11;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  width: max-content;
+  max-width: 94vw;
+  padding: 10px 10px 10px 18px;
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 6px 24px rgb(22 33 28 / 0.14);
+  translate: -50% 0;
+}
+
+/* Handy im Querformat: Hier zählt jede Zeile. */
+
+@media (max-height: 430px) {
+  .bar button {
+    padding: 0 14px;
+    font-size: 16px;
+  }
+}
+
+/* Hochformat: alles untereinander. */
+
+@media (orientation: portrait) {
+  .test {
+    height: auto;
+    grid-template: "note" auto "gauges" minmax(0, 1fr) "keys" clamp(60px, 14vh, 190px) "bar" auto / minmax(0, 1fr);
+  }
+
+  .note-name {
+    font-size: min(20vh, 36vw);
+  }
+
+  .gauges h2,
+  .recent,
+  .guide-instruction {
+    font-size: clamp(18px, 4.4vw, 32px);
+  }
+
+  .cents-scale,
+  .level-track {
+    height: clamp(26px, 5vw, 40px);
+  }
+
+  .bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .actions {
+    flex-wrap: wrap;
+    margin-left: 0;
+  }
+
+  .actions button {
+    flex-grow: 1;
+  }
+
+  .guide-result {
+    max-width: none;
+    min-height: 1.25em;
+    margin-left: 0;
+  }
+
+  .task .instruction {
+    font-size: clamp(34px, 9vw, 72px);
+  }
+
+  .cents-scale::before,
+  .cents-scale::after,
+  .level-room::after,
+  .key {
+    font-size: 13px;
+  }
+}
+
+/* Auf schmalen Bildschirmen ist die ganze Tastatur zu klein für Beschriftungen. Das mittlere C genügt. */
+
+@media (max-width: 600px) {
+  .key.labelled:not(.target)::after {
+    content: none;
+  }
+
+  .key[data-name="C4"]:not(.target)::after {
+    content: "C4";
+  }
+}
